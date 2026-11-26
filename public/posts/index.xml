@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Posts on New Blog</title>
+    <link>http://localhost:1313/posts/</link>
+    <description>Recent content in Posts on New Blog</description>
+    <generator>Hugo</generator>
+    <language>zh-tw</language>
+    <lastBuildDate>Thu, 26 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/posts/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hello, world!</title>
+      <link>http://localhost:1313/posts/helloworld/</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/posts/helloworld/</guid>
+      <description>&lt;p&gt;這裡就是第一篇文章了。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;粗體&lt;/strong&gt; &lt;em&gt;斜體&lt;/em&gt; &lt;strong&gt;&lt;em&gt;粗斜體&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;del&gt;刪除線&lt;/del&gt; &lt;a href=&#34;https://example.com&#34;&gt;連結&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&#34;中標題&#34;&gt;中標題&lt;/h2&gt;
+&lt;h3 id=&#34;小標題&#34;&gt;小標題&lt;/h3&gt;
+&lt;blockquote&gt;
+&lt;p&gt;這是一段引言&lt;/p&gt;
+&lt;p&gt;&amp;ndash; 某人&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;我有個註腳&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;div class=&#34;footnotes&#34; role=&#34;doc-endnotes&#34;&gt;
+&lt;hr&gt;
+&lt;ol&gt;
+&lt;li id=&#34;fn:1&#34;&gt;
+&lt;p&gt;我是個註腳&amp;#160;&lt;a href=&#34;#fnref:1&#34; class=&#34;footnote-backref&#34; role=&#34;doc-backlink&#34;&gt;&amp;#x21a9;&amp;#xfe0e;&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/div&gt;</description>
+    </item>
+  </channel>
+</rss>

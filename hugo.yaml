@@ -1,0 +1,81 @@
+baseurl: "https://example.org"
+languageCode: "zh-tw"
+defaultContentLanguage: "zh-tw"
+title: "New Blog"
+theme: "PaperMod"
+hasCJKLanguage: true
+
+# PaperMod 搜尋功能必須輸出 JSON 格式索引
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+
+# 頂部導覽列選單
+menu:
+  main:
+    - identifier: posts
+      name: "所有文章"
+      url: /posts/
+      weight: 1
+    - identifier: blogroll
+      name: "部落捲"
+      url: /blogroll/
+      weight: 2
+    - identifier: about
+      name: "關於"
+      url: /about/
+      weight: 3
+    - identifier: now
+      name: "近況"
+      url: /now/
+      weight: 4
+    - identifier: search
+      name: "搜尋"
+      url: /search/
+      weight: 5
+
+params:
+  env: production
+  defaultTheme: auto # 自動跟隨系統深色/淺色模式
+  ShowReadingTime: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  comments: true # 開啟留言區塊
+
+  # 編輯頁面連結
+  editPost:
+    URL: "https://github.com/Niugnep65535/blog/blob/main/content"
+    Text: "編輯此頁"
+    appendFilePath: true
+
+  # Favicon 設定
+  assets:
+    favicon: "/img/favicon.png"
+    favicon16x16: "/img/favicon.png"
+    favicon32x32: "/img/favicon.png"
+
+  # Fuse.js 搜尋設定
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 0
+    keys: ["title", "permalink", "summary", "content"]
+
+imaging:
+  resampleFilter: lanczos
+  quality: 75
+  anchor: smart
