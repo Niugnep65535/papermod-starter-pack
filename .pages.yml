@@ -1,0 +1,108 @@
+media:
+  input: static/images
+  output: /images
+
+content:
+  # 1. /posts 部落格文章集合
+  - name: posts
+    label: 文章管理 (Posts)
+    type: collection
+    path: content/posts
+    format: yaml-frontmatter # 強制使用 YAML (---) 而非 Hugo 預設的 TOML (+++)
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 文章標題
+        type: string
+        required: true
+      - name: date
+        label: 發布日期
+        type: date
+        time: true
+        required: true
+      - name: draft
+        label: 草稿
+        type: boolean
+        default: false
+      - name: description
+        label: SEO 摘要
+        type: text
+      - name: tags
+        label: 標籤
+        type: list
+      - name: categories
+        label: 分類
+        type: list
+      - name: image
+        label: 封面圖片
+        type: image
+      - name: body
+        label: 內文
+        type: rich-text
+
+  # 2. /content 根目錄下的 Slash Pages (例如 /about, /now, /uses)
+  - name: pages
+    label: 獨立頁面 (Slash Pages)
+    type: collection
+    path: content
+    subfolders: false        # 關鍵設定：只讀取 content/ 第一層檔案，避免撈到 content/posts/
+    exclude:
+      - _index.md            # 排除首頁列表定義檔（若需編輯首頁可另外用 type: file 設定）
+    format: yaml-frontmatter
+    filename: "{primary}.md" # 檔名即網址路徑，例如 about.md 對應 /about
+    view:
+      fields: [title, slug, draft]
+      primary: title
+    fields:
+      - name: title
+        label: 頁面標題
+        type: string
+        required: true
+      - name: slug
+        label: 自訂網址路徑 (Slug)
+        type: string
+        description: 留空則預設使用檔名（例如 about.md -> /about）
+      - name: draft
+        label: 草稿
+        type: boolean
+        default: false
+      - name: description
+        label: SEO 描述
+        type: text
+      - name: body
+        label: 頁面內容
+        type: rich-text
+
+  # 3. Hugo YAML 網站全域設定檔
+  - name: hugo_config
+    label: Hugo 網站設定
+    type: file
+    path: hugo.yaml          # 若你的專案仍使用舊檔名，請改為 config.yaml
+    format: yaml
+    fields:
+      - name: baseURL
+        label: 網站網址 (baseURL)
+        type: string
+        required: true
+      - name: languageCode
+        label: 語系代碼
+        type: string
+        default: zh-tw
+      - name: title
+        label: 網站名稱
+        type: string
+        required: true
+      - name: params
+        label: 自訂參數 (Params)
+        type: object
+        fields:
+          - name: author
+            label: 預設作者
+            type: string
